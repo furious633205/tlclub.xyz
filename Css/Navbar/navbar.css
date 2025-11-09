@@ -1,0 +1,165 @@
+html, body {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  display: none;
+}
+
+nav {
+    display: flex;
+    flex-direction: row;
+}
+
+.navbar {
+    position: fixed;
+    padding: 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100vw;
+    box-sizing: border-box;
+    z-index: 10;
+    transition: 300ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.navbar.scrolled {
+    padding: 10px;
+    background-color: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    transition: 300ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.navbar a {
+    color: white;
+    transition: 300ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.navbar.scrolled a {
+    color: black;
+}
+
+.navbar .logo {
+    font-size: 2em;
+    font-weight: bold;
+    transition: 300ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.navbar .logo:hover {
+    color: #D4FF00;
+}
+
+.navbar .nav-links ul {
+    display: flex;
+}
+
+.navbar .nav-links ul li {
+    margin: 0 25px;
+}
+
+.navbar .nav-links ul li a {
+    transition: 0.3s;
+}
+
+.navbar .nav-links ul li a:hover {
+    color: #ed3c57;
+    transition: 0.3s;
+}
+
+.navbar .nav-links ul a .user-icon {
+    display: none;
+}
+
+.navbar a .user-icon {
+    border-radius: 50%;
+    background-color: black;
+    width: 41px;
+    height: 41px;
+    transition: 300ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.navbar .menu-hamburger {
+    display: none;
+    top: 50px;
+    right: 30px;
+    font-size: 35px;
+    color: white;
+    transition: 300ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@media screen and (max-width: 900px) {
+    .navbar {
+        padding-top: 50px;
+        padding-bottom: 50px;
+        min-height: 48px;
+    }
+
+    .navbar.scrolled.mobile-menu {
+        background-color: rgba(0, 0, 0, 0);
+        backdrop-filter: blur(0px);
+    }
+
+    .navbar .logo {
+        top: 40px;
+        left: 30px;
+    }
+
+    .navbar.mobile-menu .logo {
+        color: rgba(0, 0, 0, 0);
+    }
+
+    .navbar .nav-links ul a .user-icon {
+        display: block;
+        padding: 10px;
+        width: 41px;
+        height: 41px;
+    }
+
+    .navbar a .user-icon {
+        display: none;
+    }
+
+    .navbar .menu-hamburger {
+        display: block;
+        z-index: 51;
+    }
+
+    .navbar.scrolled .menu-hamburger {
+        color: black;
+    }
+
+    .nav-links {
+        top: 0;
+        left: 0;
+        position: absolute;
+        background-color: rgba(255, 255, 255, 0.20);
+        backdrop-filter: blur(15px);
+        -webkit-backdrop-filter: blur(15px);
+        width: 100%;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin-left: -100%;
+        transition: all 300ms cubic-bezier(0.4, 0, 0.2, 1);
+        z-index: 50;
+    }
+
+    .nav-links.mobile-menu {
+        margin-left: 0;
+    }
+
+    .nav-links ul {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .navbar .nav-links ul li {
+        margin: 25px 0;
+        font-size: 1.2em;
+    }
+}
